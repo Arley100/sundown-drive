@@ -1,0 +1,10 @@
+# Keep the portable baseline's file bytes unchanged on Windows.
+* -text
+*.js diff
+*.cjs diff
+*.py diff
+*.html diff
+*.css diff
+*.json diff
+*.md diff
+*.sh diff

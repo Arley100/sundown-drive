@@ -1,0 +1,17 @@
+{
+ "schema": "sundown.camera/1",
+ "city": "mtl",
+ "date": "1959-09-17",
+ "scene": "stop",
+ "stop": 1,
+ "closeUp": true,
+ "fps": 30,
+ "frames": 882,
+ "events": [
+  [240, "journey", 1986, 1],
+  [432, "journey", 2026, 1],
+  [924, "journey", 2031, 1],
+  [1236, "journey", 2034, 1],
+  [1500, "journey", 2149, 1]
+ ]
+}

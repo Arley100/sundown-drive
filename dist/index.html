@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#100f2c"><title>Sundown Drive</title>
+<meta name="description" content="Choose a road in 13 countries and five eras, turn down side streets, or race a GT around 13 local circuits.">
+<meta property="og:title" content="Sundown Drive · World Streets">
+<link rel="icon" href="sun.svg">
+<link rel="preload" as="image" href="jp.webp"><link rel="preload" as="image" href="regions0.webp"><link rel="preload" as="image" href="grit.webp"><link rel="preload" as="image" href="fieldwork.webp"><link rel="preload" as="image" href="palm.webp">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="relay.css">
+<link rel="stylesheet" href="replay.css">
+<link rel="stylesheet" href="river.css">
+</head>
+<body>
+<svg aria-hidden="true" id="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14.3A9.3 9.3 0 0 1 9.7 3.1 9.3 9.3 0 1 0 20.9 14.3Z"/><path d="M17 3v6m-3-3h6"/></symbol>
+<symbol id="windshield" viewBox="0 0 24 24"><path d="m2 16 2-9q8-3 16 0l2 9q-10-2-20 0Z"/><path d="M9 19h6m-4-7 4-3"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M19.6 10c0 5.4-7.6 12-7.6 12S4.4 15.4 4.4 10a7.6 7.6 0 1 1 15.2 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><path d="M3 5v5h5M3.5 10a9 9 0 1 1 .8 6M12 7v5l3 2"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.6q0-2 1.9-1L21 11q1.5 1 0 2L7.9 20.4q-1.9 1-1.9-1Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM15 8a5.5 5.5 0 0 1 0 8M18 4a10 10 0 0 1 0 16"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M2 8Q2 6 4 6H7L9 3.5H15L17 6H20Q22 6 22 8V18Q22 20 20 20H4Q2 20 2 18Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="sunBurst" viewBox="0 0 24 24"><path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3Z"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M6 4v16M18 4v16M3 9h3m-3 6h3m12-6h3m-3 6h3M10 9l4 3-4 3z"/></symbol>
+<symbol id="sea" viewBox="0 0 24 24"><path d="M2 9q2-3 5 0t5 0 5 0 5 0M2 14q2-3 5 0t5 0 5 0 5 0M2 19q2-3 5 0t5 0 5 0 5 0"/></symbol><symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+<symbol id="wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M3 10Q12 6 21 10M3 12q7.5 0 8 9m10-9q-7.5 0-8 9"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="gas" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 7v10m4-10v10"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M8 10v4m4-4v4m4-4v4"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7Z" fill="currentColor"/><path d="M19 5v14" stroke-width="3"/></symbol>
+</svg>
+<main id="app" class="ready loading">
+<canvas id="view" aria-label="Free drive through the cherry trees at Mount Fuji"></canvas>
+<div id="shade"></div>
+<header>
+<div id="logo" aria-label="Sundown Drive"><img alt="" src="sun.svg"><b>SUNDOWN</b><em>Drive</em></div>
+<button class="glass" id="travel" aria-label="Choose destination and year" title="Choose destination and year (M)"><svg><use href="#pin"/></svg><strong id="city">Mt. Fuji, Japan</strong><i></i><svg><use href="#time"/></svg><span id="year">2026</span><svg class="drop"><use href="#down"/></svg></button>
+<div class="actions">
+<button id="radio" class="glass" aria-label="Radio stations and sound mix" title="Radio and sound (R)"><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><span id="station">Time Radio</span></button>
+<button class="glass round" id="mute" aria-label="Mute audio" title="Mute audio (V)"><svg><use href="#sound"/></svg></button>
+<button class="glass round" id="pauseBtn" aria-label="Pause and controls, including Steady light" title="Pause, controls and Steady light (Esc)"><svg><use href="#pause"/></svg></button>
+</div>
+</header>
+<div id="trips"><button class="glass" id="riverTime" title="Through time (Y)" hidden><svg><use href="#time"/></svg>Through time</button><button class="glass" id="ignition" title="Park or restart (I)" hidden>Park</button><button class="glass" id="pinCall" title="Tripod (U)" hidden>Tripod</button><button id="district" class="glass"></button><button id="swap" class="glass"></button><button class="glass" id="peek" title="Look around (L)"><svg><use href="#eye"/></svg>Look around</button><button class="glass" id="waterfront" aria-label="Waterfront" title="Waterfront (B)"><svg><use href="#sea"/></svg><span>Waterfront</span></button><button id="lens" class="glass" title="Switch camera (H)" aria-label="Switch camera"><svg><use href="#windshield"/></svg><span>Hood view</span></button></div>
+<div id="racing" hidden><span id="splitFlash" role="status" hidden></span><button type="button" id="raceCue" disabled></button><span id="raceTime"></span></div><div id="announce" role="status"></div>
+<button class="instrument" id="nav" aria-label="Open world tour" title="World tour (M)"><canvas width="432" height="432" id="gps"></canvas><span id="road">PortMiami</span><small id="satCredit" hidden>© EOX</small></button>
+<div class="instrument" id="dial"><canvas width="480" height="430" id="gauge"></canvas><div id="speed">0</div><span id="unit">KM/H</span><b id="gear">P</b></div>
+<div id="routesShelf" aria-label="Play modes">
+<a href="?scene=relay" id="lastLight" class="glass"><img src="sun.svg" alt=""><span>Last Light<small>13-stop relay</small></span></a>
+<button id="recordDrive" class="glass" title="Record a drive"><svg><use href="#camera"/></svg>Record</button>
+</div>
+<div id="recordPanel"><button id="recordStop" class="glass" title="Stop take (P)">REC ■</button><button id="angleButton" class="glass" title="Cinematic angle (G)">Angle</button></div>
+<div id="frameMeter" hidden></div>
+<section id="start">
+<div class="startRow"><button class="primary" id="begin"><svg><use href="#play"/></svg><span id="startLabel">Start driving</span></button><button id="watch" class="glass" title="Hands-free film ride (F)"><svg><use href="#film"/></svg>Film ride</button></div>
+<div id="riverStarts" hidden>
+<button class="glass" id="takeRiver" title="A separate visit. Steer to take over."><svg><use href="#wheel"/></svg>Ride along <small>47 s</small></button>
+<button class="glass" id="fourTurns" title="A separate drive through the side streets from behind the wheel. Steer to take over.">Four turns <small>30 s</small></button>
+<button class="glass" id="seeFamily" title="Open the film in the calendar"><svg><use href="#film"/></svg>Septembers <small>1:38</small></button>
+</div>
+<p id="trialGoal" hidden></p>
+<div class="keys"><span><kbd>←</kbd><kbd>→</kbd>Steer</span><span><kbd>↑</kbd>Accelerate</span><span><kbd>↓</kbd>Brake</span><span><kbd>Space</kbd>Jump</span><span id="powerHint"><kbd>Shift</kbd><b id="powerLabel">Boost</b></span></div>
+<p class="touchOnly" id="driveHint">Hold Gas to accelerate</p>
+</section>
+<section id="drive">
+<div class="steer touchOnly"><button data-key="left" aria-label="Steer left"><svg><use href="#down"/></svg></button><button data-key="right" aria-label="Steer right"><svg><use href="#down"/></svg></button></div>
+<div class="center">
+<button data-key="hand" id="slide" class="glass" title="Hold in a turn to drift (X)">Drift</button>
+<button data-key="jump" class="glass" id="jumpCar" title="Jump (Space)">Jump</button>
+<button data-key="boost" class="glass" id="nitro" title="Boost (Shift)">Boost</button>
+<button id="rescue" class="round glass" title="Reset car (Q)" aria-label="Reset car"><svg><use href="#time"/></svg></button><button id="cruise" class="glass active" title="Toggle cruise control (C)"><svg><use href="#wheel"/></svg><span>Cruise</span><i></i></button><button id="photo" class="round glass" aria-label="Photo mode" title="Photo mode (P)"><svg><use href="#camera"/></svg></button></div>
+<div class="pedals touchOnly"><button data-key="down" aria-label="Brake"><svg><use href="#stop"/></svg><span id="brakeLabel">Brake</span></button><button data-key="up" aria-label="Accelerate"><svg><use href="#gas"/></svg><span id="gasLabel">Gas</span></button></div>
+</section>
+<div id="lanes" hidden><span>1986</span><span>Stay</span><span>2149</span></div>
+</main>
+<section id="screening" hidden aria-label="Montréal" aria-roledescription="Live screening">
+ <div id="filmDate" aria-hidden="true"></div>
+ <div class="filmBar">
+  <div class="filmLabel"><strong id="filmTitle"></strong><span id="filmYear" aria-live="polite"></span></div>
+  <div class="filmControls">
+   <button id="filmBack" title="Previous chapter (Left)" aria-label="Previous chapter">‹</button>
+   <button id="filmPause" title="Pause or play (P)">Pause</button>
+   <button id="filmForward" aria-label="Next chapter" title="Next chapter (Right)">›</button>
+   <button id="filmScore" title="Toggle the original score (M)" aria-pressed="true">Score on</button>
+   <button id="filmVolume" title="Change sound (V)">Mute</button>
+   <button id="filmReturn" title="Back to your visit (Esc)">Return</button>
+  </div>
+ </div>
+</section>
+<canvas hidden aria-hidden="true" id="quayView"></canvas>
+<section id="tripod" aria-label="Street camera" hidden>
+ <div class="pinRow"><button class="glass" id="pinReturn">Back to car</button><span id="pinDate"></span>
+ <button class="glass" id="pinTime" title="Through time (Y)">Through time</button>
+ <button class="glass" id="pinKeep" title="Keep this view (K)"><svg aria-hidden="true"><use href="#camera"/></svg>Keep</button></div>
+ <div class="pinFoot">
+  <div class="pinMode" role="group" aria-label="Camera position">
+   <button id="pin-car">Orbit</button><button id="pin-street">Street</button><button id="pin-quay">Quay</button>
+  </div>
+  <span class="pinTip">Drag or use arrows to look around</span>
+  <div class="pinSliders">
+   <label>Height <output id="pinHeightValue" for="pinHeight"></output><input type="range" id="pinHeight" min=".65" max="6" step=".05" aria-label="Tripod height"></label>
+   <label>Lens <output id="pinLensValue" for="pinLens"></output><input type="range" id="pinLens" min="20" max="94" step="1" aria-label="Tripod lens"></label>
+  </div>
+ </div>
+</section>
+<section id="scenes" hidden aria-label="Look around">
+<div id="sceneHead"><button class="glass" id="returnRoad"><svg><use href="#down"/></svg>Back to drive</button><span id="sceneInfo"></span><button class="glass" id="sceneTime" title="Through time (Y)" hidden><svg><use href="#time"/></svg>Through time</button><button id="riverPhoto" class="glass round" aria-label="Keep this memory" title="Keep this memory (K)" hidden><svg><use href="#camera"/></svg></button><button class="glass" id="sceneLens" aria-pressed="false" title="Change framing (Z)" hidden>Close-up</button><button class="glass round" id="listen" aria-label="Mute audio"><svg><use href="#sound"/></svg></button></div>
+<div id="sceneFoot">
+<div class="sceneTitle"><button class="round glass" aria-label="Previous scene" id="scenePrev"><svg><use href="#down"/></svg></button>
+<div aria-live="polite"><strong id="scenePlace"></strong><span id="sceneKind"></span></div>
+<button class="round glass" aria-label="Next scene" id="sceneNext"><svg><use href="#down"/></svg></button></div>
+<div id="sceneActions"><button class="glass" id="lookout" hidden>Lookout</button><button class="glass" id="sketch" title="Mina’s sketch (J)" hidden>Sketch</button><button class="glass" id="portrait"></button><button class="glass" id="sceneReplay" aria-label="Replay scene" title="Replay scene (R)" hidden><svg aria-hidden="true"><use href="#time"/></svg></button><button class="glass" id="flock"><svg><use href="#eye"/></svg><span>Scatter pigeons</span></button></div>
+</div></section>
+<aside id="memorySplit" hidden><img id="memoryImage" alt=""><div><span id="memoryDate"></span><input type="range" min="0" max="100" value="50" id="riverSlide" aria-label="Then and now"><button id="riverClose" aria-label="Close comparison">×</button></div></aside>
+<dialog id="panel"><div id="pane"></div></dialog>
+<section id="capture" hidden><img id="postcard" alt="Full-size postcard" hidden><button id="exitShot" class="glass round" aria-label="Exit photo mode"><svg><use href="#close"/></svg></button><div><button id="changeView" class="glass">Scenery only</button><button class="primary" id="previewShot">View postcard</button><a id="saveShot" hidden class="primary" download="Sundown.jpg">Save photo</a></div></section>
+<script src="world.js"></script><script src="marina.js"></script><script src="almanac.js"></script><script src="population.js"></script><script src="quaydetails.js"></script><script src="flock.js"></script><script src="orchard.js"></script><script src="sketch.js"></script><script src="riverfront.js"></script><script src="shopfront.js"></script><script src="lamps.js"></script><script src="quay.js"></script><script src="tripod.js"></script><script src="chronicle.js"></script><script src="terrace.js"></script><script src="bench.js"></script><script src="promise.js"></script><script src="chess.js"></script><script src="performers.js"></script><script src="portwarm.js"></script><script src="life.js"></script><script src="audio.js"></script><script src="miami.js"></script><script src="routes.js"></script><script src="fieldwork.js"></script><script src="streetcast.js"></script><script src="quaywalk.js"></script><script src="exposure.js"></script><script src="roadster.js"></script><script src="night.js"></script><script src="lookout.js"></script><script src="arcade.js"></script><script src="velocity.js"></script>
+<script src="relay.js"></script><script src="canter.js"></script><script src="dashboard.js"></script><script src="cabin.js"></script><script src="vistas.js"></script><script src="replay.js"></script>
+<details id="surveyMeter" hidden><summary id="surveyHead"></summary><pre id="surveyData"></pre></details>
+<script src="meter.js"></script>
+<script src="riverfilm.js"></script>
+<script src="riverdrive.js"></script>
+<script src="game.js"></script>
+</body></html>

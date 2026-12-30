@@ -1,0 +1,49 @@
+name: Publish Sundown Drive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.repository == 'Arley100/sundown-drive' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify the exact static site
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          test -f dist/index.html
+          test ! -L dist
+          test -z "$(find dist ! -type d ! -type f -print -quit)"
+          test -z "$(find dist -name '.*' -print -quit)"
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum --binary > "$RUNNER_TEMP/actual.sha256"
+          diff -u site.sha256 "$RUNNER_TEMP/actual.sha256"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

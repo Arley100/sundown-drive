@@ -1,0 +1,98 @@
+/* Drive controls share the road's existing touch layout. */
+#routesShelf,#recordPanel{position:absolute;z-index:3;display:none;align-items:center;gap:8px;pointer-events:auto}
+#routesShelf{top:calc(max(var(--base),env(safe-area-inset-top)) + 73px);left:max(var(--edge),env(safe-area-inset-left))}
+#app.ready.free:not(.taking):not(.clean):not(.onFoot) #routesShelf{display:flex}
+#app:not(.taking) #recordPanel,#app.clean #routesShelf,#app.onFoot #routesShelf{display:none}
+#app.taking #recordPanel{display:flex;top:max(var(--base),env(safe-area-inset-top));left:50%;transform:translateX(-50%)}
+#routesShelf a,.featureOptions a,#recordDrive,#angleButton,#recordStop{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:0 15px;text-decoration:none;font:700 14px DM,sans-serif;color:#fff;border-radius:26px;line-height:1.05;white-space:nowrap}
+#routesShelf #lastLight{background:linear-gradient(112deg,#2c1425f2,#482332e9);border:1px solid #ffbf8a99;padding:6px 17px 6px 11px}
+#routesShelf #lastLight:hover{background:#643343}
+#lastLight img{display:block;width:27px;height:27px}
+#lastLight span{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+#lastLight small{font:700 10px DM,sans-serif;color:#ffd092}
+#recordDrive svg{width:18px;height:18px;color:var(--gold)}
+.featureOptions a{flex:1;background:#ffffff16;border-radius:15px;color:#ffcd8c}
+#recordPanel #recordStop{font:700 14px DM,monospace;color:#ffe7a9;background:#351223ec;font-variant-numeric:tabular-nums}
+#app.taking #nav,#app.taking #travel,#app.taking #pauseBtn,#app.taking #radio,#app.taking #trips button:not(#lens),#app.watching #drive,#app.watching #trips,#app.watching #angleButton{display:none!important}
+#app.taking #trips{top:calc(max(var(--base),env(safe-area-inset-top)) + 52px);left:auto;right:var(--edge);width:auto;transform:none}
+#app.taking header .actions{margin-left:auto}
+#app.taking #lens{margin-left:auto}
+#panel.take{width:min(92vw,556px)}
+#panel.take .help{margin:11px 0;font-size:14px;line-height:1.45}
+#panel.take .title{margin-bottom:12px}
+#panel.take .full{margin-top:12px}
+#panel.take .take-reminder{font-size:12px;margin-top:8px}
+.take-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.take-grid label{display:flex;min-width:0;align-items:flex-start;flex-direction:column;gap:4px;font:700 12px DM,sans-serif;color:#ffc78e}
+.take-grid select{width:100%;min-width:0;height:42px;background:#23243b;color:#fffbf6;border:1px solid #ffffff32;border-radius:11px;font:700 15px DM,sans-serif;padding:0 10px}
+.take-grid select:disabled{opacity:.66}
+.take details,.load-drive{margin:17px 0;display:block;font:400 14px DM,sans-serif}
+.take summary{cursor:pointer}
+#takeCode{font:12px/1.45 monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:150px;overflow:auto;user-select:text;padding:12px;background:#070814;border-radius:11px}
+.load-drive label{cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.load-drive input{display:block;margin-top:10px;width:100%;font:12px DM,sans-serif}
+#takeIssue,#takeNote{color:#ffbc9d;user-select:text}
+.take-demos{--landscape:url('us.webp');--accent:#ffcb8e;border-radius:17px;overflow:hidden;
+ background:linear-gradient(105deg,#0b1123fa 9%,#111228d9 54%,#13153088),var(--landscape) center 42%/cover;
+ border:1px solid #ffffff24;box-shadow:inset 0 1px #ffffff0a}
+.take-demos[data-demo=amboseli]{--landscape:url('ke.webp');--accent:#f9d892}
+.take-demos[data-demo=fuji]{--landscape:url('jp.webp');--accent:#ffb8cf}
+.demo-head,.demo-info{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.demo-head{padding:7px 13px;background:#090a1b80;border-bottom:1px solid #ffffff1a}
+.demo-head strong{font:700 11px DM,sans-serif;color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+.demo-head div{display:flex;gap:2px;flex-wrap:wrap}
+.demo-head #demo-at-the-wheel{white-space:nowrap}
+@media(max-width:390px){.demo-head #demo-at-the-wheel{padding:0 5px}}
+.demo-head button{min-height:34px;padding:0 11px;font:700 13px DM,sans-serif;border-radius:10px;color:#eeedf8}
+.demo-head button[aria-pressed=true]{background:#ffffff25;color:var(--accent);box-shadow:inset 0 0 0 1px #ffffff35}
+.demo-head button:hover{background:#ffffff1e}
+.demo-info{padding:12px 14px;min-height:88px}
+.demo-info b{color:#fff;font:700 15px DM,sans-serif;font-variant-numeric:tabular-nums}
+.demo-info p{color:#e7e6f6;font:400 13px/1.36 DM,sans-serif;margin:4px 0 0}
+#watchDemo{flex-shrink:0;min-height:42px;border-radius:26px;padding:0 15px;gap:6px;
+ font:700 14px DM,sans-serif;color:#241627;background:var(--accent);box-shadow:0 4px 14px #0b09174d}
+#watchDemo:hover{background:#fff0d9}
+#watchDemo svg{width:15px;height:15px}
+@media(max-width:490px){
+ #panel.take .title h2{font-size:32px}
+ #panel.take .help{font-size:13px}
+ .demo-head{padding:6px 8px;gap:6px;flex-wrap:wrap}
+ .demo-head strong{font-size:10px;letter-spacing:.06em;padding-left:3px}
+ .demo-head button{font-size:12px;padding:0 8px;min-height:37px}
+ .demo-info{display:block;padding:10px 12px}
+ #watchDemo{width:100%;margin-top:10px}
+}
+@media(max-width:375px){
+ .demo-head div{width:100%}
+ .demo-head button{flex:1}
+ #panel.take .opts button{font-size:13px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #panel.take #pane{padding:14px 19px}
+ #panel.take .title h2{font-size:29px}
+ #panel.take .help{font-size:13px;margin:8px 0}
+}
+@media(max-width:1170px){
+ #routesShelf{top:calc(max(var(--base),env(safe-area-inset-top)) + 106px)}
+}
+@media(max-width:680px){
+ #routesShelf{top:calc(max(var(--base),env(safe-area-inset-top)) + 96px);left:50%;transform:translateX(-50%)}
+ #routesShelf #lastLight,#recordDrive{min-height:36px;font-size:13px;padding:5px 13px}
+ #lastLight img{width:22px;height:22px}
+ #lastLight small,#app.taking #logo{display:none}
+ #app.taking #recordPanel{left:var(--edge);transform:none;gap:5px}
+ #recordPanel #recordStop,#recordPanel #angleButton{font-size:12px;min-height:35px;padding:0 11px}
+ .take-grid select{font-size:13px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #routesShelf{top:max(var(--base),env(safe-area-inset-top));left:var(--edge);transform:none}
+ #app.ready.free #logo{display:none}
+ #routesShelf #lastLight,#recordDrive{font-size:12px;min-height:34px;padding:4px 11px;gap:5px}
+ #routesShelf #lastLight img{width:20px;height:20px}
+ #lastLight small{display:none}
+ #app.taking #trips{right:var(--edge);top:calc(var(--base) + 41px);width:auto}
+}
+@media(max-width:745px) and (orientation:landscape){
+ #routesShelf{top:calc(max(var(--base),env(safe-area-inset-top)) + 51px)}
+ #routesShelf #recordDrive{display:none}
+}
